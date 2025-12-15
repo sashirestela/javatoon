@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.sashirestela</groupId>
+  <artifactId>javatoon</artifactId>
+  <version>0.0.1</version>
+  <packaging>jar</packaging>
+
+  <name>javatoon</name>
+  <description>Java TOON library to encode/decode at compile time.</description>
+  <url>https://github.com/sashirestela/javatoon</url>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>http://www.opensource.org/licenses/mit-license.php</url>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <name>Sashir Estela</name>
+      <email>sashirestela@yahoo.com</email>
+      <organization>Sashir Estela</organization>
+      <organizationUrl>https://www.linkedin.com/in/sashirestela/</organizationUrl>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:git://github.com/sashirestela/javatoon.git</connection>
+    <developerConnection>scm:git:ssh://github.com/sashirestela/javatoon.git</developerConnection>
+    <url>https://github.com/sashirestela/javatoon/tree/main</url>
+  </scm>
+
+  <distributionManagement>
+    <snapshotRepository>
+      <id>ossrh</id>
+      <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
+    </snapshotRepository>
+    <repository>
+      <id>ossrh</id>
+      <url>https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+    </repository>
+  </distributionManagement>
+
+  <properties>
+    <!-- Build Properties -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.version>3.6.3</maven.version>
+    <maven.compiler.release>21</maven.compiler.release>
+
+    <!-- Dependencies Versions -->
+    <slf4j.version>2.0.17</slf4j.version>
+    <junit.version>[5.11.0,5.99.99)</junit.version>
+
+    <!-- Plugins Versions -->
+    <compiler.version>3.14.1</compiler.version>
+    <enforcer.version>3.6.2</enforcer.version>
+    <surefire.version>3.5.4</surefire.version>
+    <exec.version>3.6.2</exec.version>
+    <jacoco.version>0.8.14</jacoco.version>
+    <versions.version>2.19.1</versions.version>
+    <source.version>3.3.1</source.version>
+    <javadoc.version>3.11.2</javadoc.version>
+    <gpg.version>3.2.8</gpg.version>
+    <central.version>0.8.0</central.version>
+    <spotless.version>3.0.0</spotless.version>
+    <dependency.version>3.9.0</dependency.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>${slf4j.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${compiler.version}</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>${dependency.version}</version>
+        <executions>
+          <execution>
+            <id>analyze</id>
+            <goals>
+              <goal>analyze-only</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>${enforcer.version}</version>
+        <executions>
+          <execution>
+            <id>enforce-maven</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireMavenVersion>
+                  <version>${maven.version}</version>
+                </requireMavenVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${surefire.version}</version>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>${exec.version}</version>
+        <configuration>
+          <cleanupDaemonThreads>false</cleanupDaemonThreads>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>${jacoco.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>prepare-agent</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>report</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>report</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>versions-maven-plugin</artifactId>
+        <version>${versions.version}</version>
+        <configuration>
+          <ruleSet>
+            <ignoreVersions>
+              <ignoreVersion>
+                <type>regex</type>
+                <version>(?i).*-(alpha|beta|m|rc)([-.]?\d+)?</version>
+              </ignoreVersion>
+            </ignoreVersions>
+          </ruleSet>
+        </configuration>
+      </plugin>
+      <!-- https://github.com/diffplug/spotless/blob/main/plugin-maven/README.md -->
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>${spotless.version}</version>
+        <configuration>
+          <ratchetFrom>origin/main</ratchetFrom>
+          <java>
+            <toggleOffOn />
+            <includes>
+              <include>src/*/java/**/*.java</include>
+            </includes>
+            <cleanthat />
+            <eclipse>
+              <file>${project.basedir}/codestyle/spotless_java_eclipseformat.xml</file>
+            </eclipse>
+            <importOrder>
+              <wildcardsLast>false</wildcardsLast>
+              <file>${project.basedir}/codestyle/spotless_java.importorder</file>
+            </importOrder>
+            <removeUnusedImports>
+              <engine>cleanthat-javaparser-unnecessaryimport</engine>
+            </removeUnusedImports>
+          </java>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
